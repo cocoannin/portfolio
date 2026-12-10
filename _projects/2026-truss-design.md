@@ -3,9 +3,8 @@ layout: project
 title: Bridge Truss Design
 description: 'Class project for MAE 2020: Statics and Mechanics of Solids'
 technologies:
-  - MATLAB
-  - Python
-featured: false   # change to true to always show this project on your home page
+  - Microsoft Excel
+featured: true   # change to true to always show this project on your home page
 # image: /assets/images/function-graph.png
 # imagealt: Line plot titled "Analysis of Standard Functions" showing sin(x), cos(x) and 0.1*tan(x) for x from 0 to 10 -->
 ---
@@ -19,7 +18,7 @@ member; verify that the structure meets the required factor of safety; and minim
 - Bridge width: 2.0 m
 - Maximum vertical load: 30 kN
 - Minimum factor of safety: 2.0
-- Maximum allowable vertical deflection: 25 mm[^1]
+- Maximum allowable vertical deflection: 25 mm
 - Support conditions: Pin and roller
 - Structural configuration: Planar, pin-jointed truss
   
@@ -33,8 +32,6 @@ member; verify that the structure meets the required factor of safety; and minim
   - Constructed from straight members connected by idealized pin joints.
   - Symmetrical about the centerline of the bridge.
     
-[^1]: For the truss deflection analysis, you can use an approach we haven’t seen in class called the unit-load method (or virtual work method).<\br>
-Search for “unit-load method for truss deflection” to have a full description of the method.  
 
 ### Design process: 
 - [ ] Executive summary and design objectives
@@ -50,7 +47,28 @@ Search for “unit-load method for truss deflection” to have a full descriptio
 
 <br/>
 
-> This is how I solved the problem:
+
+## My design process:
+### Initial considerations in looking at truss design:
+My initial considerations were that trusses only have pin joints, and loads are only applied at joints. The pedestrian load should be evenly distributed across the bottom of the bridge, and I need to calculate how much load is on each joint (not completely evenly distributed across the joints).
+Smaller bridge; prioritizing ease of analysis; Keeping amt of different angles as minimal as possible, not a ton of slightly differently angled diagonal beams; that’s more useful for longer spans
+
+
+### Multi-step truss analysis:
+To have a template to work from, I started out by analyzing a simple Pratt truss made with beams of square cross section 50 mm x 50 mm and structural ASTM A36 steel.
+
+After drawing out the truss structure and appropriately distributing the pedestrian load across the bottom joints, I used the Method of Joints to figure out the relations between the internal loads in different beams, and also figured out which members are in compression versus in tension. I utilized superposition to figure out the combined effect of the pedestrian load and the self load of the beams on the bridge structure, which I then used to find the yielding capacity and max buckling load of each of the members.
+
+
+### Equations and quantities calculated:
+From the yielding capacity (should be greater than or equal to the factor of safety) and max buckling load of compressive members; by dividing max buckling load by the factor of safety, I compared those values for each member to the actual total load to determine if the chosen cross section and area was of the beams was adequate.
+
+Using the calculated bar weights to find the total weight of the bridge (applied at the joints), I was able to find the reactions at the pin and roller supports. 
+Moving on, I used the virtual work method to calculate the deflection at the middle of the bridge. I chose the mid-span as the point of maximum deflection because both the pedestrian load and self weight apply a symmetrical load across the span.
+
+
+### Iterations:
+From this Pratt truss template, I made different comparisons (only individually changing one variable at a time) between different truss geometries, cross section shapes, cross section areas, and materials. My priority in making decisions was reducing mass, as long as the bridge is able to properly support the load.
 
 <br/>
 

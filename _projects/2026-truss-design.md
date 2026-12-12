@@ -9,8 +9,7 @@ featured: true   # change to true to always show this project on your home page
 # imagealt: Bridge truss
 ---
 
-As part of a class project, I was tasked with developing a suitable truss design for a lightweight pedestrian bridge across a narrow gorge. In proposing a suitable truss configuration, my goal was to select appropriate material, cross-sectional geometry and dimensions of each
-member; verify that the structure meets the required factor of safety; and minimize the total weight of the structure while satisfying all design requirements.
+As part of a class project, I was tasked with developing a suitable truss design for a lightweight pedestrian bridge across a narrow gorge. In proposing a suitable truss configuration, my goal was to select appropriate material, cross-sectional geometry and dimensions of each member; verify that the structure meets the required factor of safety; and minimize the total weight of the structure while satisfying all design requirements.
 
 ### Design requirements:
 - Bridge span: 12 m
@@ -32,7 +31,7 @@ member; verify that the structure meets the required factor of safety; and minim
   - Constructed from straight members connected by idealized pin joints.
   - Symmetrical about the centerline of the bridge.
     
-
+<!--
 ### Design process: 
 - [ ] Executive summary and design objectives
 - [ ] Initial sketches and proposed truss geometry
@@ -44,6 +43,7 @@ member; verify that the structure meets the required factor of safety; and minim
 - [ ] Total structural mass calculation
 - [ ] Comparison of design iterations
 - [ ] Final design drawing and engineering recommendations
+-->
 
 <br />
 
@@ -51,25 +51,38 @@ member; verify that the structure meets the required factor of safety; and minim
 
 ### Initial considerations in looking at truss design:
 
-My initial considerations were that trusses only have pin joints, and loads are only applied at joints. The pedestrian load should be evenly distributed across the bottom of the bridge, and I need to calculate how much load is on each joint (not completely evenly distributed across the joints).
-
-Smaller bridge; prioritizing ease of analysis; Keeping amt of different angles as minimal as possible, not a ton of slightly differently angled diagonal beams; that’s more useful for longer spans
+- Trusses have pin joints; loads are only applied at joints
+- Pedestrian load evenly distributed across the bottom of the bridge; must figure out how that is further distributed amongst the bottom chord joints
+- Smaller footbridge allows us to prioritize ease of analysis; having a top chord consisting of multiple diagonal beams at slightly different angles is more useful for bridges that span a longer distance
+- Both the pedestrians and self-weight apply a symmetrical load about the centerline of the bridge; take mid-span as the point of maximum deflection
 
 
 ### Multi-step truss analysis:
 
-To have a template to work from, I started out by analyzing a simple Pratt truss made with beams of square cross section 50 mm x 50 mm and structural ASTM A36 steel.
+My plan was to start out by analyzing a base Pratt-style truss with a 4740 mm<sup>2</sup> (68.85 mm × 68.85 mm) rectangular cross section made out of structural steel (ASTM-A36).
 
-After drawing out the truss structure and appropriately distributing the pedestrian load across the bottom joints, I used the Method of Joints to figure out the relations between the internal loads in different beams, and also figured out which members are in compression versus in tension. I utilized superposition to figure out the combined effect of the pedestrian load and the self load of the beams on the bridge structure, which I then used to find the yielding capacity and max buckling load of each of the members.
+![Pratt truss sketch](/assets/images/P_Full.png)
+
+My first step when looking at each truss style was to figure out how the total 30 kN pedestrian load would be distributed amongst the bottom joints. Since the loading is transferred symmetrically to the two longitudinal trusses, each truss would be subjected to a maximum 15 kN load. Furthermore, because the load is uniformly distributed across the span of the bridge, I first calculated the load per distance (kN/m), and then evenly distributed the load to the surrounding joints. The reaction forces at the supports were found through equilibrium equations ($\sum F_x = 0$ and $\sum F_y = 0$).
+
+![Pratt pedestrian load distribution](/assets/images/P_PL.png)
+
+To calculate the internal loads in the truss due to the pedestrian load and its self-weight individually, I utilized the Method of Joints. Using the principle of superposition, I added these two components together to get the total combined load for each member, which allowed me to figure out which members were in tension versus in compression.
+
+![Pratt internal load section diagrams](/assets/images/P_Sections.png)
 
 
 ### Equations and quantities calculated:
 
-From the yielding capacity (should be greater than or equal to the factor of safety) and max buckling load of compressive members; by dividing max buckling load by the factor of safety, I compared those values for each member to the actual total load to determine if the chosen cross section and area was of the beams was adequate.
+To measure strength, I checked the yielding capacity and buckling capacity of each member, as well as the mid-span deflection of the entire bridge. 
 
-Using the calculated bar weights to find the total weight of the bridge (applied at the joints), I was able to find the reactions at the pin and roller supports. 
+In the first two cases; for each member, I found the factors of safety by dividing the maximum possible load by the internal load due to the combined contribution of the pedestrian and self-weight loads, making sure they exceeded the minimum requirement of $\eta = 2$. The equations I used were $\frac{\sigma_y * A}{N_R}}$ and $\frac{P_{cr}}{N_R}}$, with $P_cr$ being the Euler buckling load $P_cr=\frac{\pi^2 EI}{L^2}$ for pin–pin supports.
 
-Moving on, I used the virtual work method to calculate the deflection at the middle of the bridge. I chose the mid-span as the point of maximum deflection because both the pedestrian load and self weight apply a symmetrical load across the span.
+As I found out, these values can change with cross-section shape, cross-section size, material, and truss style.
+
+I used the virtual work method to calculate the deflection at the middle of the bridge. The aim is to apply a virtual unit load (1 kN) at the exact spot and direction where you want to measure deflection, and compare it to the real system. Reference: [Structures with Prof. H](https://www.youtube.com/watch?v=GbC9bZ9en4Y&t=379s)
+
+![Pratt virtual work](/assets/images/P_Virtual.png)
 
 
 ### Iterations:
@@ -98,6 +111,14 @@ When increasing from 29.8 to 37.1, the mass increases by 146 kg (25%), while onl
 
 ### Truss geometries:
 When comparing different geometries, I found that even though the Baltimore style truss added 200kg per side and that the deflection was relatively the same, and the yielding factor of safety decreased by 19.5%, the buckling factor of safety significantly increased by 197%. Adding more members increased the amount of load paths, transferring the load from some of the compression members.
+
+![Howe style truss](/assets/images/H_Full.png)
+
+![Baltimore style truss](/assets/images/B_Full.png)
+
+![Baltimore pedestrian load distribution](/assets/images/B_PL.png)
+
+![Swapped Baltimore style truss](/assets/images/B_Swap_Full.png)
 
 Adjustments to the baltimore truss
 By replacing members BH and DI with CH and CI, the buckling capacity improved by 12.3% while the mid span deflection only increased by 4.3%, with the downward deflection of 0.855 mm still being well under the maximum of 25mm. The truss stays statically determinate.

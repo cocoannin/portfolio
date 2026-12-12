@@ -384,6 +384,21 @@ main {
   margin-bottom: $s-5;
 }
 
+// Reduce spacing below the hero image when a credit is present.
+.project-hero:has(+ .image-credit) {
+  margin-bottom: 0;
+}
+
+// Image credit below the project hero.
+.image-credit {
+  text-align: right;
+  font-size: .75rem;
+  font-style: italic;
+  color: $muted;
+  margin-top: .25rem;
+  margin-bottom: $s-5;
+}
+
 .back-link {
   display: inline-block;
   margin-top: $s-5;

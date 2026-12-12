@@ -61,18 +61,24 @@ As part of a class project, I was tasked with developing a suitable truss design
 
 My plan was to start out by analyzing a base Pratt-style truss with a 4740 mm<sup>2</sup> (68.85 mm × 68.85 mm) rectangular cross section made out of structural steel (ASTM-A36).
 
+---
 image: /assets/images/P_Full.png
 imagealt: Pratt truss sketch
+---
 
 My first step when looking at each truss style was to figure out how the total 30 kN pedestrian load would be distributed amongst the bottom joints. Since the loading is transferred symmetrically to the two longitudinal trusses, each truss would be subjected to a maximum 15 kN load. Furthermore, because the load is uniformly distributed across the span of the bridge, I first calculated the load per distance (kN/m), and then evenly distributed the load to the surrounding joints. The reaction forces at the supports were found through equilibrium equations ($\sum F_x = 0$ and $\sum F_y = 0$).
 
+---
 image: /assets/images/P_PL.png
 imagealt: Pratt pedestrian load distribution
+---
 
 To calculate the internal loads in the truss due to the pedestrian load and its self-weight individually, I utilized the Method of Joints. Using the principle of superposition, I added these two components together to get the total combined load for each member, which allowed me to figure out which members were in tension versus in compression.
 
+---
 image: /assets/images/P_Sections.png
 imagealt: Pratt internal load section diagrams
+---
 
 For the material properties, I referenced Appendices C and D from Statics and Mechanics of Materials by Ferdinand P. Beer, E. Russell Johnston Jr., John T. DeWolf, and David F. Mazurek.
 
@@ -87,8 +93,10 @@ As I found out, these values can change with cross-section shape, cross-section 
 
 I used the virtual work method to calculate the deflection at the middle of the bridge. The aim is to apply a virtual unit load (1 kN) at the exact spot and direction where you want to measure deflection, and compare it to the real system. Reference: [Structures with Prof. H](https://www.youtube.com/watch?v=GbC9bZ9en4Y&t=379s)
 
+---
 image: /assets/images/P_Virtual.png
 imagealt: Pratt virtual work
+---
 
 
 ### Iterations:
@@ -160,16 +168,22 @@ When comparing different truss styles, I found that even though the Baltimore tr
 | Baltimore | 45 | 785.21 | 0.819 | 71.50 | 82.44 |
 
 Howe-style truss:
+---
 image: /assets/images/H_Full.png
 imagealt: Howe style truss
+---
 
 Baltimore-style truss:
+---
 image: /assets/images/B_Full.png
 imagealt: Baltimore style truss
+---
 
 Pedestrian load distribution for the Baltimore truss:
+---
 image: /assets/images/B_PL.png
 imagealt: Baltimore pedestrian load distribution
+---
 
 #### Adjustments to the Baltimore Truss:
 By replacing members BH and DI with CH and CI, the buckling capacity improved by 12.3% while the mid span deflection only increased by 4.3%, with the downward deflection of 0.855 mm still being well under the maximum of 25 mm. With this configuration, the truss also stays statically determinate.
@@ -179,8 +193,10 @@ By replacing members BH and DI with CH and CI, the buckling capacity improved by
 | Original with BH and DI | 45 | 785.21 | 0.819 | 71.50 | 82.44 |
 | CH and CI replace BH and DI | 45 | 785.21 | 0.855 | 71.50 | 92.57 |
 
+---
 image: /assets/images/B_Swap_Full.png
 imagealt: Swapped Baltimore style truss
+---
 
 I chose this truss style to be my final design, with a W150x29.8 cross-section and 6061-T6 Aluminum material.
 

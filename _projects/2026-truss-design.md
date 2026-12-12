@@ -9,7 +9,6 @@ image: /assets/images/Jakob-Rope-Systems-Cornell-Bridge.png
 imagealt: 'Bridge at Cornell University. Credit: Jakob Rope Systems'
 imagecredit: 'Jakob Rope Systems'
 ---
-
 As part of a class project, I was tasked with developing a suitable truss design for a lightweight pedestrian bridge across a narrow gorge. In proposing a suitable truss configuration, my goal was to select appropriate material, cross-sectional geometry and dimensions of each member; verify that the structure meets the required factor of safety; and minimize the total weight of the structure while satisfying all design requirements.
 
 ### Design requirements:
@@ -45,8 +44,6 @@ As part of a class project, I was tasked with developing a suitable truss design
 - [ ] Comparison of design iterations
 - [ ] Final design drawing and engineering recommendations
 -->
-
-<br />
 
 ## My design process:
 

@@ -75,3 +75,31 @@ Moving on, I used the virtual work method to calculate the deflection at the mid
 ### Iterations:
 
 From this Pratt truss template, I made different comparisons (only individually changing one variable at a time) between different truss geometries, cross section shapes, cross section areas, and materials. My priority in making decisions was reducing mass, as long as the bridge is able to properly support the load.
+
+
+## Conclusions on:
+### Cross-section shapes:
+I compared three different cross section shapes with the same area of 4740 mm^2; rectangular (68.85 mm × 68.85 mm), circular (77.69 mm diameter), and wide flange W150x37.1. I found that while the yield capacity stayed the same, changing the cross sectional area greatly impacted the buckling capacity of the truss; I quantified this by finding the factor of safety of the Euler buckling load (Euler buckling load/internal force present), and saw that the minimum Euler buckling factor of safety of the wide flange shape was approximately 4 times that of the solid square and solid round cross sections for the same dimensions and mass.
+Therefore, I concluded that the wide flange cross-section was the best choice in terms of withstanding buckling.
+
+
+### Materials:
+I compared four different materials; Aluminum (6061-T6), structural steel (ASTM-A36), timber (Douglas fir), and concrete (high strength). Each truss had the same cross section and truss structure. I found that the minimum Euler buckling strength was significantly lower for timber and concrete compared to aluminum and steel (triple and double compared to aluminum, respectively). However, I still had to consider the bridge being lightweight; Aluminum weighs about 66% less than steel and deflects only 0.276 mm more, so I decided to continue with aluminum as my material.
+
+Aluminum also leads to a higher yielding factor of safety than steel, even though it has a lower E, because of the effect of its weight.
+
+
+
+### Cross-section areas:
+Within the wide flange cross section, I wanted to compare different cross sectional areas; I compared 
+the higher the ,,, the larger the mass, but the less deflection there is in the bridge. the minimum buckling factor of safety also significantly increases from W150x24 to 29.8; a 184 percent increase. 
+When increasing from 29.8 to 37.1, the mass increases by 146 kg (25%), while only decreasing the mid span deflection by 0.1mm and increasing the minimum yielding FoS by 16% and the minimum buckling factor of safety by 20%. Therefore, to prioritize lightness, I decided to continue with the W150x29.8 cross section.
+
+
+### Truss geometries:
+When comparing different geometries, I found that even though the Baltimore style truss added 200kg per side and that the deflection was relatively the same, and the yielding factor of safety decreased by 19.5%, the buckling factor of safety significantly increased by 197%. Adding more members increased the amount of load paths, transferring the load from some of the compression members.
+
+Adjustments to the baltimore truss
+By replacing members BH and DI with CH and CI, the buckling capacity improved by 12.3% while the mid span deflection only increased by 4.3%, with the downward deflection of 0.855 mm still being well under the maximum of 25mm. The truss stays statically determinate.
+
+

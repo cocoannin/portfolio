@@ -3,10 +3,9 @@ layout: cv
 title: CV
 permalink: /cv/
 ---
-# Curriculum Vitae
+<!-- # Curriculum Vitae
 
 [Download my CV]({{ "/assets/CV.pdf" | relative_url }}) in PDF format.
-
 
 ---
 
@@ -15,12 +14,16 @@ One or two sentences: what you are studying, and what you are looking for next.
 
 ---
 
+-->
+
 ## Education
 - **Cornell University**  
-  *Bachelor of Science in Mechanical and Aerospace Engineering*  
-  Graduation: Month, Year
+  *Bachelor of Science in Civil Engineering*  
+  Graduation: May, 2029
 
 ---
+
+<!--
 
 ## Skills
 - **Software:** Autodesk Fusion 360, SolidWorks, ANSYS  
@@ -50,11 +53,17 @@ One or two sentences: what you are studying, and what you are looking for next.
 
 ---
 
+-->
+
+
 ## Extracurricular Activities
-- Member of a club or project team  
+- Undergraduate researcher in the Cape Crystal research group led by Professor Julia Dshemuchadse
 
 ---
+
+<!--
 
 ## References
 Available upon request.
 
+-->

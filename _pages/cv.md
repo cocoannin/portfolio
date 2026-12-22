@@ -3,7 +3,9 @@ layout: cv
 title: CV
 permalink: /cv/
 ---
-<!-- # Curriculum Vitae
+# Curriculum Vitae
+
+<!-- 
 
 [Download my CV]({{ "/assets/CV.pdf" | relative_url }}) in PDF format.
 
@@ -12,9 +14,9 @@ permalink: /cv/
 ## Objective
 One or two sentences: what you are studying, and what you are looking for next.
 
----
-
 -->
+
+---
 
 ## Education
 - **Cornell University**  
